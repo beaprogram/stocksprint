@@ -25,7 +25,7 @@ class Device:
     def shell(self, *args):
         return self.call("shell", *args)
 
-    def find(self, *labels, kind=None):
+    def find(self, *labels, kind=None, resource=None):
         visible = set()
         end = time.monotonic() + 55
         while time.monotonic() < end:
@@ -36,12 +36,12 @@ class Device:
             for node in ET.fromstring(raw[start:]).iter("node"):
                 values = (node.get("text"), node.get("content-desc"))
                 visible.update(value for value in values if value)
-                if any(value in labels for value in values) and (kind is None or node.get("class") == kind):
+                if any(value in labels for value in values) and (kind is None or node.get("class") == kind) and (resource is None or node.get("resource-id") == resource):
                     return node
         raise AssertionError(f"Could not find {labels}; visible labels: {sorted(visible)}")
 
-    def tap(self, *labels, kind=None):
-        left, top, right, bottom = map(int, re.findall(r"\d+", self.find(*labels, kind=kind).get("bounds")))
+    def tap(self, *labels, kind=None, resource=None):
+        left, top, right, bottom = map(int, re.findall(r"\d+", self.find(*labels, kind=kind, resource=resource).get("bounds")))
         self.shell("input", "tap", str((left+right)//2), str((top+bottom)//2))
 
     def input(self, label, text):

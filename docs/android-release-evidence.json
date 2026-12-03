@@ -1,0 +1,8 @@
+{
+  "prior_cycle_preserved": true,
+  "prior_audit_rows_verified": 2,
+  "imported_stock_items": 2,
+  "imported_count_survived_offline_restart": true,
+  "imported_export_rows": 2,
+  "can_reopen_closed_cycle": true
+}
